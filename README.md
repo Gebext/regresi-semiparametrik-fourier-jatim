@@ -10,8 +10,6 @@ Repositori ini berisi **dataset**, **source code R** (siap dijalankan langsung d
   - $Z_1$: Rata-rata Lama Sekolah / RLS (Tahun)
   - $Z_2$: Tingkat Pengangguran Terbuka / TPT (%)
   - $Z_3$: PDRB per Kapita 2025 (Juta Rp)
-- **Acuan Metodologi:** M. Fariz Fadillah Mardianto (2015), *Model Regresi Semiparametrik Birespon dengan Pendekatan Deret Fourier*, Tesis Magister Statistika, ITS Surabaya.
-
 ---
 
 ## Struktur Repositori
