@@ -11,7 +11,16 @@ if (!requireNamespace("readxl", quietly = TRUE)) install.packages("readxl")
 library(readxl)
 library(MASS)   # ginv()
 
-file_data <- if (file.exists("data/Dataset_Miss_Nissa_Jatim.xlsx")) "data/Dataset_Miss_Nissa_Jatim.xlsx" else "Dataset_Miss_Nissa_Jatim.xlsx"
+file_data <- if (file.exists("data/Dataset_Miss_Nissa_Jatim.xlsx")) {
+  "data/Dataset_Miss_Nissa_Jatim.xlsx"
+} else if (file.exists("../data/Dataset_Miss_Nissa_Jatim.xlsx")) {
+  "../data/Dataset_Miss_Nissa_Jatim.xlsx"
+} else if (file.exists("Dataset_Miss_Nissa_Jatim.xlsx")) {
+  "Dataset_Miss_Nissa_Jatim.xlsx"
+} else {
+  found <- list.files(".", pattern = "^Dataset_Miss_Nissa_Jatim\\.xlsx$", recursive = TRUE, full.names = TRUE)
+  if (length(found) > 0) found[1] else stop("File Dataset_Miss_Nissa_Jatim.xlsx tidak ditemukan!")
+}
 
 data <- as.data.frame(read_excel(file_data, sheet = "Data_Penelitian"))
 cat("Ukuran data:", nrow(data), "baris x", ncol(data), "kolom\n")
