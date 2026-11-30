@@ -5,3 +5,7 @@
 *.nb.html
 .DS_Store
 Thumbs.db
+
+output_csv/
+output_simulasi/
+run_simulasi/output_simulasi/
