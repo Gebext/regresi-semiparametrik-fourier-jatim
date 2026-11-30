@@ -1,0 +1,49 @@
+---
+title: "Studi Simulasi 100 Replikasi — Regresi Semiparametrik Birespon Deret Fourier"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## 1. Spesifikasi Simulasi
+
+- **Ukuran sampel ($n$):** `25`, `50`, `100`
+- **Variabel:** $Y_1, Y_2$ (respon), $x_1$ (parametrik, $p = 1$), $z_1$ (nonparametrik Deret Fourier, $r = 1$)
+- **Distribusi prediktor:** $x_{1i} \sim \text{Uniform}(0, 2)$ dan $z_{1i} \sim \text{Uniform}(0, 2)$
+- **Model pembangkitan data:**
+  $$y_{1i} = 0.0413 + 0.326\, x_{1i} - 1.50\, z_{1i} - \cos(6\pi z_{1i}) + \varepsilon_{1i}$$
+  $$y_{2i} = -1.015 + 0.939\, x_{1i} - 1.75\, z_{1i} - 1.2\cos(6\pi z_{1i}) + \varepsilon_{2i}$$
+- **Error bivariat:** $(\varepsilon_{1i}, \varepsilon_{2i}) \sim N_2(\mathbf{0}, \Sigma)$ dengan $v_1 = 1$, $v_2 = 1$, dan korelasi $\rho \in \{0,\; 0.5,\; 0.9\}$
+- **Parameter osilasi ($s$ / $k$):** `1`, `2`, `3`
+- **Replikasi otomatis:** `100` kali (`set.seed(123)`)
+
+## 2. Eksekusi Simulasi
+
+```{r run-simulasi}
+source("simulasi_100_replikasi.R")
+```
+
+## 3. Tabel Rata-rata GCV (100 Replikasi)
+
+```{r tabel-gcv}
+knitr::kable(tabel_gcv, digits = 5, caption = "Rata-rata GCV (100 Replikasi, v1 = 1, v2 = 1)")
+```
+
+## 4. Tabel Rata-rata MSE (100 Replikasi)
+
+```{r tabel-mse}
+knitr::kable(tabel_mse, digits = 5, caption = "Rata-rata MSE (100 Replikasi, v1 = 1, v2 = 1)")
+```
+
+## 5. Tabel Rata-rata $R^2$ ($Y_1$ dan $Y_2$)
+
+```{r tabel-r2}
+knitr::kable(tabel_r2_y1, digits = 5, caption = "Rata-rata R2 untuk Y1 (100 Replikasi)")
+knitr::kable(tabel_r2_y2, digits = 5, caption = "Rata-rata R2 untuk Y2 (100 Replikasi)")
+```

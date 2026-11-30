@@ -33,9 +33,13 @@ Repositori ini berisi **dataset**, **source code R** (siap dijalankan langsung d
 │   ├── 05_estimator_skenario3_k2.csv          # Estimator beta & nuhat Skenario 3 (K = 2)
 │   ├── 06_prediksi_yhat_38_wilayah.csv        # Nilai aktual vs prediksi Y1 & Y2 (38 Kab/Kota)
 │   └── 07_hasil_parametrik_birespon.csv       # Koefisien, SE, t-hitung, dan Wilks' Lambda
-└── docs/
-    ├── Dokumentasi_Lampiran_Miss_Nissa.pdf    # Dokumentasi Lampiran 1–13 (A4, siap cetak)
-    └── Dokumentasi_Lampiran_Miss_Nissa.docx   # Dokumentasi Lampiran 1–13 (Word editable)
+├── docs/
+│   ├── Dokumentasi_Lampiran_Miss_Nissa.pdf    # Dokumentasi Lampiran 1–13 (A4, siap cetak)
+│   └── Dokumentasi_Lampiran_Miss_Nissa.docx   # Dokumentasi Lampiran 1–13 (Word editable)
+└── run_simulasi/
+    ├── README.md                              # Panduan studi simulasi 100 replikasi
+    ├── simulasi_100_replikasi.R               # Script R simulasi otomatis (n=25,50,100; cv=0,0.5,0.9; k=1,2,3)
+    └── simulasi_100_replikasi.Rmd             # R Markdown simulasi (siap Knit di Posit Cloud)
 ```
 
 ---
