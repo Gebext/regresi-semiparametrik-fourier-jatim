@@ -1,8 +1,3 @@
-# =====================================================================
-# Penelitian Miss Nissa — Regresi Semiparametrik Birespon Deret Fourier
-# Konversi 1-to-1 persis dari Miss_Nissa_source_code.ipynb
-# =====================================================================
-
 # ---------------------------------------------------------------------
 # ## 0. Persiapan & Data
 # Letakkan `Dataset_Miss_Nissa_Jatim.xlsx` satu folder dengan notebook ini (di Google Colab)
